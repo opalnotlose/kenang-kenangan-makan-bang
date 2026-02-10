@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenang-Kenangan Bersama MAKAN BANG</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #e0f7fa, #ffffff);
+            color: #333;
+        }
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #0288d1;
+            color: white;
+        }
+        h1 { margin: 0; font-size: 2.5em; }
+        p { font-size: 1.2em; }
+        section {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .gallery img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .gallery img:hover { transform: scale(1.05); }
+        .timeline {
+            list-style: none;
+            padding: 0;
+        }
+        .timeline li {
+            margin: 20px 0;
+            padding: 10px;
+            border-left: 4px solid #0288d1;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+        .messages {
+            margin-top: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #0288d1;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover { background: #0277bd; }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #0288d1;
+            color: white;
+        }
+        /* Slideshow */
+        .slideshow {
+            position: relative;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+        .slide { display: none; }
+        .slide img { width: 100%; border-radius: 10px; }
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .prev { left: 0; }
+        .next { right: 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Kenang-Kenangan Bersama MAKAN BANG</h1>
+        <p>Momen-momen indah yang tak terlupakan. semoga bersama hingga tua!.</p>
+    </header>
+
+    <section id="gallery">
+        <h2>Galeri Kenangan MAKAN BANG</h2>
+        <div class="slideshow">
+            <div class="slide">
+                <img src="kenangan 1.jpeg" alt="Kenangan 1">
+            </div>
+            <div class="slide">
+                <img src="kenangan 2.jpeg" alt="Kenangan 2">
+            </div>
+            <div class="slide">
+                <img src="kenangan 3.jpeg" alt="Kenangan 3">
+            </div>
+			<div class="slide">
+                <img src="kenangan 4.jpeg" alt="Kenangan 4">
+            </div>
+			<div class="slide">
+                <img src="kenangan 5.jpeg" alt="Kenangan 5">
+            </div>
+            <div class="slide">
+                <img src="kenangan 7.jpeg" alt="Kenangan 6">
+            </div>
+            <div class="slide">
+                <img src="kenangan 8.jpeg" alt="Kenangan 7">
+            </div>
+            <div class="slide">
+                <img src="kenangan 9.jpeg" alt="Kenangan 8">
+            </div>
+
+            <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="next" onclick="changeSlide(1)">&#10095;</button>
+        </div>
+        <div class="gallery">
+            <img src="kenangan 1.jpeg"openModal(this.src)">
+            <img src="kenangan 2.jpeg"openModal(this.src)">
+            <img src="kenangan 3.jpeg"openModal(this.src)">
+			<img src="kenangan 4.jpeg"openModal(this.src)">
+			<img src="kenangan 5.jpeg"openModal(this.src)">
+			<img src="kenangan 7.jpeg"openModal(this.src)">
+			<img src="kenangan 8.jpeg"openModal(this.src)">
+			<img src="kenangan 9.jpeg"openModal(this.src)">
+            <!-- Tambahkan lebih banyak gambar di sini -->
+        </div>
+    </section>
+
+    <section id="timeline">
+        <h2>Timeline Kenangan</h2>
+        <ul class="timeline">
+            <li><strong>2022:</strong> Pertemuan pertama di sekolah, awal persahabatan kita.</li>
+            <li><strong>2024:</strong> Pertama kali kita grebek rumah okta.</li>
+            <li><strong>2025:</strong> Mendukung satu sama sebelum psaj dimulai.</li>
+			<li><strong>10-03-2025:</strong> Awal grup MAKAN BANG dibuat.</li>
+            <li><strong>2026:</strong> Main terakhir kali sebelum sibuk sama urusan masing masing.</li>
+            <!-- Tambahkan lebih banyak kenangan di sini -->
+        </ul>
+    </section>
+
+    <section id="messages">
+        <h2>Pesan Kenangan</h2>
+        <textarea id="messageInput" placeholder="Tulis pesan kenanganmu di sini..."></textarea>
+        <button onclick="addMessage()">Tambah Pesan</button>
+        <div id="messageList"></div>
+    </section>
+
+    <footer>
+        <p>Dibuat dengan cinta untuk kenangan abadi. &copy; 2023</p>
+    </footer>
+
+    <script>
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function changeSlide(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function showSlides(n) {
+            let slides = document.getElementsByClassName("slide");
+            if (n > slides.length) { slideIndex = 1; }
+            if (n < 1) { slideIndex = slides.length; }
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slides[slideIndex - 1].style.display = "block";
+        }
+
+        function openModal(src) {
+            // Sederhana: buka gambar di tab baru
+            window.open(src, '_blank');
+        }
+        
+		function loadMessages() {
+            let messages = JSON.parse(localStorage.getItem('kenanganMessages')) || [];
+            let list = document.getElementById("messageList");
+            list.innerHTML = ""; // Kosongkan dulu
+            messages.forEach(msg => {
+                let newMessage = document.createElement("p");
+                newMessage.textContent = msg;
+                list.appendChild(newMessage);
+            });
+        }
+
+        function addMessage() {
+            let message = document.getElementById("messageInput").value;
+            if (message.trim() !== "") {
+                let messages = JSON.parse(localStorage.getItem('kenanganMessages')) || [];
+                messages.push(message);
+                localStorage.setItem('kenanganMessages', JSON.stringify(messages));
+                loadMessages(); // Muat ulang pesan
+                document.getElementById("messageInput").value = "";
+            }
+        }
+
+        // Muat pesan saat halaman pertama kali dibuka
+        window.onload = loadMessages;
+    </script>
+</body>
+</html>
